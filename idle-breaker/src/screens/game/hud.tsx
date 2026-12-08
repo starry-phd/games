@@ -7,6 +7,8 @@ import { t } from '@/i18n';
 import { colors, fonts, radius, spacing } from '@/theme';
 import { formatCountdown, formatNumber } from '@/utils/format-number';
 
+import { SoundToggle } from './sound-toggle';
+
 type HudProps = {
   stage: number;
   stageProgress: number;
@@ -14,7 +16,9 @@ type HudProps = {
   incomePerSecond: number;
   boostRemainingMs: number;
   adReady: boolean;
+  soundOn: boolean;
   onBoost: () => void;
+  onToggleSound: () => void;
 };
 
 export function Hud({
@@ -24,7 +28,9 @@ export function Hud({
   incomePerSecond,
   boostRemainingMs,
   adReady,
+  soundOn,
   onBoost,
+  onToggleSound,
 }: HudProps) {
   const boosted = boostRemainingMs > 0;
   // Another ad would add nothing once the boost is close to its cap.
@@ -39,6 +45,7 @@ export function Hud({
         <View style={styles.progressTrack}>
           <View style={[styles.progressFill, { width: `${Math.round(stageProgress * 100)}%` }]} />
         </View>
+        <SoundToggle on={soundOn} onToggle={onToggleSound} />
       </View>
 
       <View style={styles.coinRow}>

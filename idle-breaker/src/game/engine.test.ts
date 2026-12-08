@@ -124,6 +124,20 @@ describe('tapping', () => {
     expect(engine.coins).toBe(ballDamage(1));
   });
 
+  it('reports a hit, or a destroyed brick, as coming from a tap', () => {
+    const engine = newGame(save({ stage: 10 }));
+    const brick = firstBrick(engine);
+    engine.tap(brick.x + 3, brick.y + 3);
+    expect(engine.drainEvents()).toContainEqual({ type: 'hit', col: brick.col, byTap: true });
+
+    const weak = newGame();
+    const target = firstBrick(weak);
+    weak.tap(target.x + 3, target.y + 3);
+    expect(weak.drainEvents()).toContainEqual(
+      expect.objectContaining({ type: 'destroyed', col: target.col, byTap: true }),
+    );
+  });
+
   it('does nothing on empty space', () => {
     const engine = newGame();
     engine.tap(engine.width / 2, engine.height - 20);

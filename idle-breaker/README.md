@@ -12,6 +12,8 @@
   - 離線收益領雙倍。
 - **插頁廣告**：每過 5 關最多出現一次，啟動後 2 分鐘內不出現，且與上一個全螢幕廣告至少間隔 3 分鐘。
 
+- **音效**：磚塊像木琴一樣由左到右排成七個音，球打到是輕輕的敲擊聲，打碎是清脆的音樂盒聲；另有升級、過關、領金幣的提示音。球再多也不會吵，同一時間最多只播一個音。畫面右上角的 ♪ 可以關閉音效，設定會記住；手機開靜音模式時不會出聲，也不會打斷玩家正在聽的音樂。
+
 所有數值都在 `src/game/balance.ts`，改數字就能調整節奏。
 
 ## 開發
@@ -38,6 +40,12 @@ npm run typecheck
 
 ```bash
 npm run lint
+```
+
+音效是用程式合成的（沒有外部素材，不需要授權）。想調整音色或音高，改 `scripts/make-sounds.mjs` 後重新產生：
+
+```bash
+node scripts/make-sounds.mjs
 ```
 
 **手機上要用開發版（development build）才能跑，Expo Go 不行**，因為廣告和繪圖都是原生模組：
@@ -82,9 +90,10 @@ src/
   app/                  路由（只有一個畫面）
   screens/game/         遊戲畫面：HUD、升級面板、離線收益視窗
   screens/game/field/   遊戲場地：Skia 繪圖、每幀迴圈、粒子特效
-  game/                 純邏輯，不依賴 React：物理、關卡、經濟、數值
+  game/                 純邏輯，不依賴 React：物理、關卡、經濟、數值、音效挑選
   services/ads/         AdMob（index.ts 為原生，index.web.ts 為瀏覽器預覽用）
-  services/storage.ts   本機存檔
+  services/sound.ts     音效播放與開關
+  services/storage.ts   本機存檔與設定
   i18n.ts               繁體中文 / 英文字串
 ```
 

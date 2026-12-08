@@ -1,20 +1,23 @@
 import { WithSkiaWeb } from '@shopify/react-native-skia/lib/module/web';
 import { StyleSheet, View } from 'react-native';
 
-import type { GameEngine } from '@/game/engine';
 import { colors, radius } from '@/theme';
+
+import type { GameFieldProps } from './canvas';
+
+export type { GameFieldProps } from './canvas';
 
 /**
  * On the web, Skia is a WebAssembly module that has to finish loading before
  * any Skia code is imported, so the canvas is loaded lazily behind it.
- * `public/canvaskit.wasm` is copied there by the postinstall script.
+ * `npm run setup-web` copies the module to `public/canvaskit.wasm`.
  */
-export function GameField({ engine }: { engine: GameEngine }) {
+export function GameField(props: GameFieldProps) {
   return (
     <WithSkiaWeb
       opts={{ locateFile: (file) => `/${file}` }}
       getComponent={async () => ({ default: (await import('./canvas')).FieldCanvas })}
-      componentProps={{ engine }}
+      componentProps={props}
       fallback={<View style={styles.placeholder} />}
     />
   );

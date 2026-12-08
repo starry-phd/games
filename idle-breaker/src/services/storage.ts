@@ -25,3 +25,29 @@ export async function saveGame(data: SaveData): Promise<void> {
     console.warn('Could not save the game.', error);
   }
 }
+
+const SETTINGS_KEY = 'idle-breaker/settings/v1';
+
+export type Settings = { sound: boolean };
+
+const DEFAULT_SETTINGS: Settings = { sound: true };
+
+export async function loadSettings(): Promise<Settings> {
+  try {
+    const raw = await AsyncStorage.getItem(SETTINGS_KEY);
+    if (!raw) return DEFAULT_SETTINGS;
+    const parsed = JSON.parse(raw) as Partial<Settings> | null;
+    return { sound: typeof parsed?.sound === 'boolean' ? parsed.sound : DEFAULT_SETTINGS.sound };
+  } catch (error) {
+    console.warn('Could not read settings; using defaults.', error);
+    return DEFAULT_SETTINGS;
+  }
+}
+
+export async function saveSettings(settings: Settings): Promise<void> {
+  try {
+    await AsyncStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+  } catch (error) {
+    console.warn('Could not save settings.', error);
+  }
+}

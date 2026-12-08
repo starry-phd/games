@@ -18,6 +18,8 @@ const en = {
   collectDouble: 'Watch an ad for ×2',
   privacy: 'Privacy options',
   tapHint: 'Tap bricks to break them faster',
+  soundOn: 'Sound on',
+  soundOff: 'Sound off',
 };
 
 const zh: typeof en = {
@@ -38,6 +40,8 @@ const zh: typeof en = {
   collectDouble: '看廣告領雙倍',
   privacy: '隱私選項',
   tapHint: '點擊磚塊可以更快打碎',
+  soundOn: '音效：開',
+  soundOff: '音效：關',
 };
 
 export type StringKey = keyof typeof en;

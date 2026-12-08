@@ -35,9 +35,10 @@ import { createStage, type Brick, type BrickGrid } from './stage';
 
 export type Ball = { x: number; y: number; dx: number; dy: number };
 
-/** Things the screen may want to react to (effects, ads). Drained once per frame. */
+/** Things the screen may want to react to (effects, sound, ads). Drained once per frame. */
 export type GameEvent =
-  | { type: 'destroyed'; x: number; y: number; color: number }
+  | { type: 'hit'; col: number; byTap: boolean }
+  | { type: 'destroyed'; x: number; y: number; col: number; color: number; byTap: boolean }
   | { type: 'tap'; x: number; y: number }
   | { type: 'stageCleared'; stage: number };
 
@@ -450,7 +451,10 @@ export class GameEngine {
     brick.flash = HIT_FLASH_SECONDS;
     this.stageRemainingHp -= dealt;
     this.earn(dealt, byBall);
-    if (brick.hp > 0) return;
+    if (brick.hp > 0) {
+      this.events.push({ type: 'hit', col: brick.col, byTap: !byBall });
+      return;
+    }
 
     this.bricks[brick.row * BRICK_COLS + brick.col] = null;
     this.alive.splice(this.alive.indexOf(brick), 1);
@@ -458,7 +462,9 @@ export class GameEngine {
       type: 'destroyed',
       x: brick.x + BRICK_WIDTH / 2,
       y: brick.y + BRICK_HEIGHT / 2,
+      col: brick.col,
       color: brick.color,
+      byTap: !byBall,
     });
     if (this.alive.length === 0) {
       this.earn(STAGE_CLEAR_BONUS * this.stageTotalHp, byBall);

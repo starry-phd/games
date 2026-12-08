@@ -1,1 +1,1 @@
-export { FieldCanvas as GameField } from './canvas';
+export { FieldCanvas as GameField, type GameFieldProps } from './canvas';
